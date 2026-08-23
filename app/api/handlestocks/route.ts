@@ -32,3 +32,16 @@ export async function GET(){
     console.log('API error:', error);
   }
 }
+
+export async function PUT(req: Request) {
+  const body = await req.json();
+  const { sid, pname, price, quantity, buydate } = body;
+  const cleanDate = buydate ? buydate.slice(0, 10) : buydate;
+
+  await pool.execute(
+    "UPDATE stocks_table SET pname = ?, price = ?, quantity = ?, buydate = ? WHERE sid = ?",
+    [pname, price, quantity, cleanDate, sid]
+  );
+
+  return NextResponse.json({ success: true });
+}

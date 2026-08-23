@@ -1,5 +1,5 @@
 "use client";
-
+import Stocksupdate from "./Stocksupdate";
 export default function Stocks() {
 
   const Formsubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -25,6 +25,7 @@ export default function Stocks() {
     <div>
       This is restaurant management system.
       <form onSubmit={Formsubmit}>
+        <div>Add a new product in the stock</div>
         <table className="border w-[80vw]" cellPadding={10} cellSpacing={20}>
           <thead>
             <tr>
@@ -82,6 +83,8 @@ export default function Stocks() {
           </tbody>
         </table>
       </form>
+      <div>Update the current </div>
+      <Stocksupdate/>
     </div>
   );
 }
