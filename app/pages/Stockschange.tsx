@@ -8,7 +8,7 @@ export default function Stocks() {
     const Productname = formdata.get("Productname");
     const Price =Number(formdata.get("Price"));
     const Quantity = Number(formdata.get("Quantity"));
-    const Buydate = formdata.get("Buydate");
+    const Buydate = formdata.get("Buydate")?.slice(0,10);
     console.log(Productname, Price, Quantity, Buydate);
     const response = await fetch("/api/handlestocks", {
       method: "POST",
@@ -20,6 +20,9 @@ export default function Stocks() {
         Buydate,
       }),
     });
+        if(response.ok){
+        e.currentTarget.reset();
+    }
   };
   return (
     <div>
